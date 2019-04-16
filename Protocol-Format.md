@@ -50,8 +50,8 @@ There is an additional layer for Messages. Messages are a bit more inefficient t
 ```
 
 Within the header there are two valid special characters:<br>
-**`0x02` Start of String Character**: Used to escape any character in a string<br>
-**`0x03` End of String Character**: Represents the end of a string<br>
+**`0x02` Start of Text Character**: Used to escape any character in a string<br>
+**`0x03` End of Text Character**: Represents the end of a string<br>
 <br>
 
 The `Channel` string is used to determine which pool of message handlers to select from. The `Handle` string is used to determine which message handler from that pool to select. We also check whether the packet is fit to receive this data using the `Version` string.
