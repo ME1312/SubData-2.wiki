@@ -8,7 +8,7 @@ We start out with a raw data stream. From here, the first order of business is t
                               |                                          | 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 0x17 ...
                                                                     |      
-                                                              End-of-Packet 
+                                                              End-of-Packet
 ```
 
 There are currently three valid special characters:<br>
@@ -28,7 +28,7 @@ This layer takes the `Decrypted Data` stream from the last layer as input. The n
    |                                          |                              
 [ 0x0000 0x0000 ] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           |                                                                  
- Packet Version                                                               
+ Packet Version                                                              
 ```
 
 To decide which packet handler gets the packet data, we start off with a little-endian 16-bit numeric `Packet ID`. We also check whether the packet is fit to receive this data using the little-endian 16-bit numeric `Packet Version`
@@ -46,7 +46,7 @@ There is an additional layer for Messages. Messages are a bit more inefficient t
       |                 |                |                     |           
 [ "subdata" 0x03 "examplepacket" 0x03 "1.1.0" 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~
              |                    |            |                           
-        End-of-Text      End-of-Text      End-of-Text                       
+        End-of-Text      End-of-Text      End-of-Text                      
 ```
 
 Within the header there are two valid special characters:<br>
