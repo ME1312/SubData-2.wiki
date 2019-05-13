@@ -31,9 +31,7 @@ This layer takes the `Decrypted Data` stream from the last layer as input. The n
  Packet Version                                                              
 ```
 
-To decide which packet handler gets the packet data, we start off with a little-endian 16-bit numeric `Packet ID`. We also check whether the packet is fit to receive this data using the little-endian 16-bit numeric `Packet Version`
-<br><br>
-Additionally, since unsigned short values don't exist in java we have to convert these values by adding or subtracting `Short.MIN_VALUE` before sending or after receiving respectively.
+To decide which packet handler gets the packet data, we start off with an unsigned 16-bit numeric `Packet ID`. We also check whether the packet is fit to receive this data using the unsigned 16-bit numeric `Packet Version`
 <br><br>
 After these checks, the `Packet Data` InputStream is forwarded to the selected packet handler to handle the data.
 <br>
