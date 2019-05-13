@@ -1,7 +1,7 @@
 This page explains the various states a SubData Data Connection will go through during it's life. This may be useful to those who need to emulate such a connection in a different programming language.
 
 ## PRE_INITIALIZATION
-This is the automatic default state that a connection is in after it is accepted. The goal of this state is to make sure that both ends are actually SubData and not some other protocol. To accomplish this, we will only accept a packet with ID `0x0000` and receiver class `InitPacketDeclaration`. Cleverly, the packet version check here also serves as a check for the version of the protocol as a whole.
+This is the automatic default state that a connection is in after it is accepted. The goal of this state is to make sure that both ends are actually SubData and not some other protocol. To accomplish this, we will only accept a packet with ID `0x0000` and receiver class `InitPacketDeclaration`.
 <br><br>
 
 **Special properties active during this state:**<br>
@@ -17,6 +17,9 @@ This is the automatic default state that a connection is in after it is accepted
 ```
 <br>
 
+### InitPacketDeclaration
+This packet signals that the connection is a SubData connection. Cleverly, the version of this packet also serves as the version of the protocol as a whole.
+<br><br>
 
 ## INITIALIZATION
 This state becomes active after having received `InitPacketDeclaration`. The goal of this state is for SubData to setup the connection. This is done through a string multiple packets.
