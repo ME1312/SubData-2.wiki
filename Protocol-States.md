@@ -46,7 +46,7 @@ This state becomes active after having received `InitPacketDeclaration`. The goa
 ### InitPacketChangeEncryption
 The goal of this packet is to keep the bad guys out and encrypt any data beyond this point. Immediately after this packet is sent the reader is instructed to switch ciphers, so whether you like it or not, you better start sending encrypted data after receiving this packet.
 <br><br>
-Because of its position, being the packet immediately sent after receiving `InitPacketDeclaration`, this makes it impossible to avoid. Attackers at this point would only be able to send one rogue packet, but since only the `InitialProtocol` is active there isn't really anything they can do. These factors make your SubData connection secure.
+Because of its position, being the packet immediately sent after receiving `InitPacketDeclaration`, it's impossible to avoid. Attackers at this point would only be able to send one rogue packet before the reader switches, but since only the `InitialProtocol` is active there isn't really anything they can do with just one packet. These factors make your SubData connection secure.
 <br><br>
 This packet may be sent multiple times if the current cipher implements `CipherFactory` and the cipher string denotes switching between multiple ciphers (`RSA/AES`, for example). The `key` field will always be populated after the first switch.
 <br><br>
