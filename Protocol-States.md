@@ -74,7 +74,7 @@ This state becomes active after having received `InitPacketChangeState`. The goa
 <br>
 
 ### InitPacketVerifyState
-The goal of this packet is to verify that the state has changed. If the state has not changed yet, we'll send this packet again until it is. This check is important because the previous state was using a completely different set of registered packets.
+The goal of this packet is to verify that the state on the other end has changed. If the state has not changed yet, we'll send this packet again until it does. This check is important because the previous state was using a completely different set of registered packets.
 <br><br>
 Additionally, this packet is used to decide whether or not to switch to the `READY` state immediately or to stay and run the `POST_INITIALIZATION` queue. Typically, if there are no packets queued for `POST_INITIALIZATION` on both ends (so both ends return `false` on `continue_postinit`), we switch to the `READY` state.
 <br><br>
