@@ -101,7 +101,6 @@ This state becomes active either after having recieved `PacketDisconnect` or whe
 ```
 [Disconnecting -> From]: PacketDisconnect()
 [Disconnecting <- From]: PacketDisconnectUnderstood()
-}
 ```
 <br>
 
