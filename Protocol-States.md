@@ -71,7 +71,7 @@ This state becomes active after having received `InitPacketChangeState`. The goa
 ```
 [May be repeated as needed]: {
     [Server -> Client]: InitPacketVerifyState(Boolean continue_postinit)
-    [Server <- Client]: InitPacketVerifyState(Boolean is_ready, continue_postinit)
+    [Server <- Client]: InitPacketVerifyState(Boolean is_ready, Boolean continue_postinit)
 }
 ```
 <br>
