@@ -6,7 +6,7 @@ You may want to use Maven to handle the dependency for you. If so, here's the co
 <repositories>
     <repository>
         <id>ME1312.net</id>
-        <url>https://src.ME1312.net/maven</url>
+        <url>https://dev.ME1312.net/maven</url>
     </repository>
 </repositories>
 <dependencies>
@@ -18,14 +18,14 @@ You may want to use Maven to handle the dependency for you. If so, here's the co
 </dependencies>
 ```
 `artifactId` can be replaced with the location and access level you choose.<br>
-`version` can be replaced with the [build version](https://src.me1312.net/jenkins/job/SubData/) of your choice.
+`version` can be replaced with the [build version](https://dev.me1312.net/jenkins/job/SubData/) of your choice.
 <br>
-[![](https://img.shields.io/badge/dynamic/xml.svg?label=latest%20build&url=https%3A%2F%2Fsrc.me1312.net%2Fmaven%2Fnet%2FME1312%2FSubData%2FServer%2Fmaven-metadata.xml&query=%2F%2Fversioning%2Frelease&colorB=blue)](https://src.me1312.net/jenkins/job/SubData/)<br>
+[![](https://img.shields.io/badge/dynamic/xml.svg?label=latest%20build&url=https%3A%2F%2Fdev.me1312.net%2Fmaven%2Fnet%2FME1312%2FSubData%2FServer%2Fmaven-metadata.xml&query=%2F%2Fversioning%2Frelease&colorB=blue)](https://dev.me1312.net/jenkins/job/SubData/)<br>
 
 # API-Level Tasks
 **Access Level:** `ServerAPI`, `ClientAPI`<br>
-**Documentation (Server):** [https://src.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/](https://src.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/)<br>
-**Documentation (Client):** [https://src.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/](https://src.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/)<br><br>
+**Documentation (Server):** [https://dev.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/](https://dev.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/)<br>
+**Documentation (Client):** [https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/)<br><br>
 
 ## Working with Packets and Messages
 
@@ -52,6 +52,6 @@ For `ObjectMap<>`, the following types are supported as keys:<br>
 
 # Implementation-Level Tasks
 **Access Level:** `Server`, `Client`<br>
-**Documentation (Server):** [https://src.me1312.net/jenkins/job/SubData/javadoc/Server/](https://src.me1312.net/jenkins/job/SubData/javadoc/Server/)<br>
-**Documentation (Client):** [https://src.me1312.net/jenkins/job/SubData/javadoc/Client/](https://src.me1312.net/jenkins/job/SubData/javadoc/Client/)<br><br>
+**Documentation (Server):** [https://dev.me1312.net/jenkins/job/SubData/javadoc/Server/](https://dev.me1312.net/jenkins/job/SubData/javadoc/Server/)<br>
+**Documentation (Client):** [https://dev.me1312.net/jenkins/job/SubData/javadoc/Client/](https://dev.me1312.net/jenkins/job/SubData/javadoc/Client/)<br><br>
 
