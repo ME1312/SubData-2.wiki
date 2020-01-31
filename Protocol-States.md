@@ -22,7 +22,7 @@ This packet signals that the connection is a SubData connection. Cleverly, the v
 <br><br>
 
 ## INITIALIZATION
-This state becomes active after having received `InitPacketDeclaration`. The goal of this state is for SubData to setup the connection. This is done through a string multiple packets.
+This state becomes active after having received `InitPacketDeclaration`. The goal of this state is for SubData to setup the connection. This is done through a string of multiple packets.
 <br><br>
 
 **Special properties active during this state:**<br>
