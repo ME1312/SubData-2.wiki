@@ -6,7 +6,7 @@ We start out with a raw data stream. From here, the first order of business is t
 ```
                        Encrypted Data                 (Repeat This Process)
                               |                                          | 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 0x17 ...
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 0x10 0x17 ...
                                                                     |      
                                                               End-of-Packet
 ```
@@ -40,11 +40,11 @@ After these checks, the `Packet Data` InputStream is forwarded to the selected p
 There is an additional layer for Messages. Messages are a bit more inefficient than packets, but because of their formatting they are ideal for Mods or Plugins. This layer uses `Packet Data` from the last layer as input. What has to be done here is splitting a single Packet ID into an infinite number of Message channels and handles.
 
 ```
-   Channel           Handle           Version            Message Data      
-      |                 |                |                     |           
-[ "subdata" 0x03 "examplepacket" 0x03 "1.1.0" 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~
-             |                    |            |                           
-        End-of-Text      End-of-Text      End-of-Text                      
+   Channel                Handle                Version                 Message Data      
+      |                      |                     |                          |           
+[ "subdata" 0x10 0x03 "examplepacket" 0x10 0x03 "1.1.0" 0x10 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~
+                  |                         |                 |                           
+             End-of-Text           End-of-Text           End-of-Text                      
 ```
 
 Within the header there are two valid special characters:<br>
