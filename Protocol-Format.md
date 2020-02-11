@@ -4,8 +4,8 @@ This page explains how the SubData Data Protocol formats data in layers to show 
 We start out with a raw data stream. From here, the first order of business is to decide where each packet begins and ends. The strategy here is to use special characters.
 
 ```
-                       Encrypted Data                                (Repeat This Process)
-                              |                                                         | 
+                              Encrypted Data                         (Repeat This Process)
+                                     |                                                  | 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 0x10 0x17 ...
                                                                                    |      
                                                                              End-of-Packet
