@@ -12,8 +12,8 @@ We start out with a raw data stream. From here, the first order of business is t
 ```
 
 There are currently three valid special characters:<br>
-**`0x10` Data Link Escape**: Can be used to escape itself or activate the functionality of the characters below<br>
-**`0x17` End of Transmission Block**: Represents the end of an encrypted data stream and the beginning of another<br>
+**`0x10` Data Link Escape**: Can escape itself or activate the functionality of the characters below<br>
+**`0x17` End of Transmission Block**: Represents the end of an encrypted data stream<br>
 **`0x18` Cancel Character**: Invalidate any data before this character (if possible) and reset<br>
 <br>
 ## Layer 2: The Shell
@@ -48,7 +48,7 @@ There is an additional layer for Messages. Messages are a bit more inefficient t
 ```
 
 Within the header there are two valid special characters:<br>
-**`0x10` Data Link Escape**: Can be used to escape itself or activate the functionality of the character below<br>
+**`0x10` Data Link Escape**: Can escape itself or activate the functionality of the character below<br>
 **`0x03` End of Text Character**: Represents the end of a string value<br>
 <br>
 
