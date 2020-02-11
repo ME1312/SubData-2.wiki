@@ -4,11 +4,11 @@ This page explains how the SubData Data Protocol formats data in layers to show 
 We start out with a raw data stream. From here, the first order of business is to decide where each packet begins and ends. The strategy here is to use special characters.
 
 ```
-                       Encrypted Data                 (Repeat This Process)
-                              |                                          | 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 0x10 0x17 ...
-                                                                    |      
-                                                              End-of-Packet
+                       Encrypted Data                                (Repeat This Process)
+                              |                                                         | 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 0x10 0x17 ...
+                                                                                   |      
+                                                                             End-of-Packet
 ```
 
 There are currently three valid special characters:<br>
@@ -24,11 +24,11 @@ This layer takes the `Encrypted Data` stream from the last layer as input. There
 This layer takes the `Decrypted Data` stream from the last layer as input. The next thing that needs to be done here is to decide where to send this data.
 
 ```
- Packet ID                              Packet Data                          
-   |                                          |                              
-[ 0x0000 0x0000 ] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-          |                                                                  
- Packet Version                                                              
+ Packet ID                                      Packet Data                               
+   |                                                 |                                    
+[ 0x0000 0x0000 ] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          |                                                                               
+ Packet Version                                                                           
 ```
 
 To decide which packet handler gets the packet data, we start off with an unsigned 16-bit numeric `Packet ID`. We also check whether the packet is fit to receive this data using the unsigned 16-bit numeric `Packet Version`
