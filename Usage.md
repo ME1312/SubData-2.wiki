@@ -118,3 +118,7 @@ The purpose of this class is to define how to process any incoming data. Additio
 **Documentation (Server):** [https://dev.me1312.net/jenkins/job/SubData/javadoc/Server/](https://dev.me1312.net/jenkins/job/SubData/javadoc/Server/)<br>
 **Documentation (Client):** [https://dev.me1312.net/jenkins/job/SubData/javadoc/Client/](https://dev.me1312.net/jenkins/job/SubData/javadoc/Client/)<br><br>
 
+> // We're still writing this part of the docs<br>
+> // Sorry about that!
+
+<br><br>
