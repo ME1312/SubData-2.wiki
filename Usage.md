@@ -2,7 +2,7 @@ This page goes over how to use SubData.
 
 ### SubData via Maven
 You may want to use Maven to handle the dependency for you. If so, here's the code you need to make it happen.
-```
+```xml
 <repositories>
     <repository>
         <id>ME1312.net</id>
@@ -47,8 +47,71 @@ For `ObjectMap<>`, the following types are supported as keys:<br>
 &nbsp; &nbsp; **->** `Boolean` (limit: 2 values)<br>
 
 ### Sending and Receiving Packets/Messages
-> // We're still writing this part of the docs<br>
-> // Sorry about that!
+In this exercise we will be sending a message containing a string from the client to the server. This process can also be reversed to send the message from the server to the client. Once you wrap your head around this concept, you can pretty much send anything over SubData.<br><br>
+
+**Client-side:**<br>
+First, you have to define the message:
+```java
+import net.ME1312.Galaxi.Library.Map.ObjectMap;
+import net.ME1312.Galaxi.Library.Version.Version;
+import net.ME1312.SubData.Client.Protocol.MessageObjectOut;
+import net.ME1312.SubData.Client.DataSender;
+
+public class ExampleMessageOut implements MessageObjectOut<String> {
+    private static final Version version = new Version("1.0");
+    private final ObjectMap<String> data = new ObjectMap<>();
+
+    public ExampleMessageOut(String message) {
+        data.set("message", message);
+    }
+
+    @Override
+    public ObjectMap<String> send(DataSender sender) {
+        return data;
+    }
+
+    @Override
+    public Version version() {
+        return version;
+    }
+}
+```
+The purpose of this class is to define what to send once your message comes up in the queue. Additionally, it provides the version metadata that will be checked against the definition on the other end.<br>
+
+From here, you can [register your message](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-java.lang.Class-) with the protocol and begin [sending messages](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataClient.html#sendMessage-net.ME1312.SubData.Client.Protocol.MessageOut-) over the network.<br><br>
+
+**Server-side:**<br>
+Before a message can be received, though, you have to define it on the other side:
+```java
+import net.ME1312.Galaxi.Library.Map.ObjectMap;
+import net.ME1312.Galaxi.Library.Version.Version;
+import net.ME1312.SubData.Server.Protocol.MessageObjectIn;
+import net.ME1312.SubData.Server.DataClient;
+
+public class ExampleMessageIn implements MessageObjectIn<String> {
+    private static final Version version = new Version("1.0");
+
+    @Override
+    public void receive(DataClient client, ObjectMap<String> data) {
+        System.out.println(data.getRawString("message"));
+    }
+
+    @Override
+    public Version version() {
+        return version;
+    }
+
+    @Override
+    public boolean isCompatible(Version version) {
+        // You don't have to override this method unless you would like to change
+        // what you see here. SubData will assume you want this calculation automatically.
+        return this.version.equals(version);
+    }
+}
+```
+The purpose of this class is to define how to process any incoming data. Additionally, it provides and checks the version metadata to make sure what will be received is in a compatible format.<br>
+
+[Register your message handler](https://dev.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/net/ME1312/SubData/Server/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-net.ME1312.SubData.Server.Protocol.MessageIn-) with the protocol using the same settings, and you're ready to start receiving messages.<br>
 
 # Implementation-Level Tasks
 **Access Level:** `Server`, `Client`<br>
