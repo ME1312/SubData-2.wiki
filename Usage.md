@@ -36,9 +36,9 @@ The first thing to do when working with Packets and Messages is to decide which 
 **Sending different types of data:**<br>
 Luckily, Packets and Messages both have a similar API style despite their differences, but the next choice is a little tougher: Which type of packet/message should you be using? Well, that depends on what you're looking to send.
 
-`MessageOut`: Sends no data (similar to a ping)<br>
+`MessageOut`: Sends no data (but still performs an action when received)<br>
 `MessageStreamOut`: Sends a raw data stream (good for sending custom or large data types)<br>
-`MessageObjectOut<Key>`: Sends a Galaxi `ObjectMap<>` (best choice in most scenarios)<br>
+`MessageObjectOut<Key>`: Sends a [Galaxi](https://github.com/ME1312/GalaxiEngine) [`ObjectMap<>`](https://dev.me1312.net/jenkins/job/GalaxiEngine/javadoc/GalaxiUtil/net/ME1312/Galaxi/Library/Map/ObjectMap.html) via [MessagePack](https://msgpack.org) (best choice in most scenarios)<br>
 
 For `ObjectMap<>`, the following types are supported as keys:<br>
 &nbsp; &nbsp; **->** `String` (easiest to use)<br>
