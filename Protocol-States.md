@@ -38,15 +38,17 @@ This state becomes active after having received `InitPacketDeclaration`. The goa
 }
 [Server -> Client]: InitPacketPostDeclaration(UUID client_id, String protocol_name, Version protocol_version)
 [Server <- Client]: InitPacketPostDeclaration()
+[Server -> Client]: InitPacketLogin(Boolean required)
+[Server <- Client]: InitPacketLogin(@Nullable Map login_data)
 [Server -> Client]: InitPacketChangeState()
 [Server <- Client]: InitPacketChangeState()
 ```
 <br>
 
 ### InitPacketChangeEncryption
-The goal of this packet is to keep the bad guys out and encrypt any data beyond this point. Immediately after this packet is sent the reader is instructed to switch ciphers, so whether you like it or not, you better start sending encrypted data after receiving this packet.
+The goal of this packet is to keep the bad guys out and/or encrypt any data beyond this point. Immediately after this packet is sent the reader is instructed to switch ciphers, so whether you like it or not, you better start sending encrypted data after receiving this packet.
 <br><br>
-Because of its position, being the packet immediately sent after receiving `InitPacketDeclaration`, it's impossible to avoid. Attackers at this point would only be able to send one rogue packet before the reader switches, but since only the `InitialProtocol` is active there isn't really anything they can do with just one packet. These factors make your SubData connection secure.
+Because of its position, being the packet immediately sent after receiving `InitPacketDeclaration`, it's impossible to avoid. Attackers at this point would only be able to send one rogue packet before the reader switches, but since only the `InitialProtocol` is active, there isn't really anything they can do with just one packet. These factors make your SubData connection secure.
 <br><br>
 This packet may be sent multiple times if the current cipher implements `CipherFactory` and the cipher string denotes switching between multiple ciphers (`RSA/AES`, for example). The `key` field will always be populated after the first switch.
 <br><br>
@@ -55,8 +57,14 @@ This packet may be sent multiple times if the current cipher implements `CipherF
 The goal of this packet is to verify that the app-defined protocol matches the one on the other end. Additionally, the client is made aware of it's server-assigned UUID with this packet.
 <br><br>
 
+### InitPacketLogin
+The goal of this packet is to perform authentication on a user and determine if they're allowed to use this network. Use cases for this packet would be if, for example, you are using a keyless cipher (like Diffie-Hellman or Null Encryption) and would still like to set a password or if you want to create a system where only certain users have access to certain things.
+<br><br>
+As for how we keep people from bypassing this packet, well, we don't really. However, they won't be able to escape the `INITIALIZATION` state until they login unless logging in is not `required`.
+<br><br>
+
 ### InitPacketChangeState
-This packet signals that initialization tasks have finished.
+This packet signals that initialization tasks have finished, so we should switch the app-defined protocol. The packet will only perform this action, however, if the user has logged in or logging in was not required.
 <br><br>
 
 ## POST_INITIALIZATION
