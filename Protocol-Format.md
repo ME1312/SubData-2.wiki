@@ -42,13 +42,13 @@ There is an additional layer for Messages. Messages are a bit more inefficient t
 ```
    Channel                Handle                Version                 Message Data      
       |                      |                     |                          |           
-[ "subdata" 0x10 0x03 "examplepacket" 0x10 0x03 "1.1.0" 0x10 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~
+[ "subdata" 0x1B 0x03 "examplepacket" 0x1B 0x03 "1.1.0" 0x1B 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~
                   |                         |                 |                           
              End-of-Text           End-of-Text           End-of-Text                      
 ```
 
 Within the header there are two valid special characters:<br>
-**`0x10` Data Link Escape**: Can escape itself or activate the functionality of the character below<br>
+**`0x1B` Escape Character**: Can escape itself or activate the functionality of the character below<br>
 **`0x03` End of Text Character**: Represents the end of a string value<br>
 <br>
 
