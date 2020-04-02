@@ -105,7 +105,7 @@ public class ExampleMessageIn implements MessageObjectIn<String> {
     public boolean isCompatible(Version version) {
         // You don't have to override this method unless you would like to change
         // what you see here. SubData will assume you want this calculation automatically.
-        return this.version.equals(version);
+        return this.version().equals(version);
     }
 }
 ```
