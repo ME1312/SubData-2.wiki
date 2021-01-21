@@ -12,11 +12,12 @@ We start out with a raw data stream. From here, the first order of business is t
 ```
 
 There are currently several valid control characters:<br>
-**`0x10` Escaped Data**: Parses every byte individually for additional escapes<br>
-**`0x11 0x??` Skip Bytes**: Does not parse the following `4𝓍` bytes for control characters<br>
-**`0x12 0x??` Skip KB**: Does not parse the following `4𝓍` kilobytes for control characters<br>
-**`0x13 0x??` Skip MB**: Does not parse the following `4𝓍` megabytes for control characters<br>
-**`0x14 0x??` Skip GB**: Does not parse the following `4𝓍` gigabytes for control characters<br>
+**`0x00` Keep-Alive**: This control character does literally nothing<br>
+**`0x10` Read Byte**: Does not parse the following byte for a control character<br>
+**`0x11 0x??` Read Bytes**: Does not parse the following `4𝓍` bytes for control characters<br>
+**`0x12 0x??` Read KB**: Does not parse the following `4𝓍` kilobytes for control characters<br>
+**`0x13 0x??` Read MB**: Does not parse the following `4𝓍` megabytes for control characters<br>
+**`0x14 0x??` Read GB**: Does not parse the following `4𝓍` gigabytes for control characters<br>
 **`0x17` End of Packet**: Signals the end of a packet<br>
 **`0x18` Read Reset**: Invalidates any data before this (if possible) and resets<br>
 <br>
