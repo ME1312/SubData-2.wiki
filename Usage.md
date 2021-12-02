@@ -71,15 +71,12 @@ public class ExampleMessageOut implements MessageObjectOut<String> {
     }
 }
 ```
-The purpose of this class is to define what to send once your message comes up in the queue.<br>
-
-From here, you can [register your message](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-java.lang.Class-) with the protocol and begin [sending messages](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataClient.html#sendMessage-net.ME1312.SubData.Client.Protocol.MessageOut-) over the network.<br><br>
+The purpose of this class is to define what to send once your message comes up in the queue. From here, you can [register your message](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-java.lang.Class-) with the protocol and begin [sending messages](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataClient.html#sendMessage-net.ME1312.SubData.Client.Protocol.MessageOut-) over the network.<br><br>
 
 **Server-side:**<br>
 Before a message can be received, though, you have to define it on the other side:
 ```java
 import net.ME1312.Galaxi.Library.Map.ObjectMap;
-import net.ME1312.Galaxi.Library.Version.Version;
 import net.ME1312.SubData.Server.Protocol.MessageObjectIn;
 import net.ME1312.SubData.Server.DataClient;
 
@@ -92,9 +89,7 @@ public class ExampleMessageIn implements MessageObjectIn<String> {
     }
 }
 ```
-The purpose of this class is to define how to process any incoming data.<br>
-
-[Register your message handler](https://dev.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/net/ME1312/SubData/Server/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-net.ME1312.SubData.Server.Protocol.MessageIn-) with the protocol using the same settings, and you're ready to start receiving messages.<br>
+The purpose of this class is to define how to process any incoming data. [Register your message handler](https://dev.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/net/ME1312/SubData/Server/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-net.ME1312.SubData.Server.Protocol.MessageIn-) with the protocol using the same settings, and you're ready to start receiving messages.<br>
 
 # Implementation-Level Tasks
 **Access Level:** `Server`, `Client`<br>
