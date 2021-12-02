@@ -69,14 +69,9 @@ public class ExampleMessageOut implements MessageObjectOut<String> {
     public ObjectMap<String> send(DataSender sender) {
         return data;
     }
-
-    @Override
-    public Version version() {
-        return version;
-    }
 }
 ```
-The purpose of this class is to define what to send once your message comes up in the queue. Additionally, it provides the version metadata that will be checked against the definition on the other end.<br>
+The purpose of this class is to define what to send once your message comes up in the queue.<br>
 
 From here, you can [register your message](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-java.lang.Class-) with the protocol and begin [sending messages](https://dev.me1312.net/jenkins/job/SubData/javadoc/ClientAPI/net/ME1312/SubData/Client/DataClient.html#sendMessage-net.ME1312.SubData.Client.Protocol.MessageOut-) over the network.<br><br>
 
@@ -95,21 +90,9 @@ public class ExampleMessageIn implements MessageObjectIn<String> {
     public void receive(DataClient client, ObjectMap<String> data) {
         System.out.println(data.getRawString("message"));
     }
-
-    @Override
-    public Version version() {
-        return version;
-    }
-
-    @Override
-    public boolean isCompatible(Version version) {
-        // You don't have to override this method unless you would like to change
-        // what you see here. SubData will assume you want this calculation automatically.
-        return this.version().equals(version);
-    }
 }
 ```
-The purpose of this class is to define how to process any incoming data. Additionally, it provides and checks the version metadata to make sure what will be received is in a compatible format.<br>
+The purpose of this class is to define how to process any incoming data.<br>
 
 [Register your message handler](https://dev.me1312.net/jenkins/job/SubData/javadoc/ServerAPI/net/ME1312/SubData/Server/DataProtocol.html#registerMessage-java.lang.String-java.lang.String-net.ME1312.SubData.Server.Protocol.MessageIn-) with the protocol using the same settings, and you're ready to start receiving messages.<br>
 
