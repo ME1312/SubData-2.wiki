@@ -30,27 +30,25 @@ This layer takes the `Encrypted Data` stream from the last layer as input. There
 This layer takes the `Decrypted Data` stream from the last layer as input. The next thing that needs to be done here is to decide where to send this data.
 
 ```
- Packet ID                                      Packet Data                               
-   |                                                 |                                    
-[ 0x0000 0x0000 ] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-          |                                                                               
- Packet Version                                                                           
+ Packet ID                                  Packet Data                                   
+   |                                             |                                        
+[ 0x0000 ] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                          
+                                                                                          
 ```
 
-To decide which packet handler gets the packet data, we start off with an unsigned 16-bit numeric `Packet ID`. We also check whether the packet is fit to receive this data using the unsigned 16-bit numeric `Packet Version`
-<br><br>
-After these checks, the `Packet Data` InputStream is forwarded to the selected packet handler to handle the data.
+To decide which packet handler gets the packet data, we start off with an unsigned 16-bit numeric `Packet ID`. Then, we'll send the `Packet Data` InputStream to the selected packet handler to handle the data.
 <br>
 
 ## Layer 4: The Message (Optional)
 There is an additional layer for Messages. Messages are a bit more inefficient than packets, but because of their formatting they are ideal for Mods or Plugins. This layer uses `Packet Data` from the last layer as input. What has to be done here is splitting a single Packet ID into an infinite number of Message channels and handles.
 
 ```
-   Channel                Handle                Version                 Message Data      
-      |                      |                     |                          |           
-[ "subdata" 0x1B 0x03 "examplepacket" 0x1B 0x03 "1.1.0" 0x1B 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~
-                  |                         |                 |                           
-             End-of-Text           End-of-Text           End-of-Text                      
+   Channel                Handle                               Message Data               
+      |                      |                                       |                    
+[ "subdata" 0x1B 0x03 "examplepacket" 0x1B 0x03 ] ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             |    |                    |    |                                             
+           End-of-Text               End-of-Text                                          
 ```
 
 Within the header there are two valid special characters:<br>
@@ -58,6 +56,5 @@ Within the header there are two valid special characters:<br>
 **`0x03` End of Text**: Represents the end of a string value<br>
 <br>
 
-The `Channel` string is used to determine which pool of message handlers to select from. The `Handle` string is used to determine which message handler from that pool to select. We also check whether the packet is fit to receive this data using the `Version` string.
+The `Channel` string is used to determine which pool of message handlers to select from. The `Handle` string is used to determine which message handler from that pool to select. Then, we'll send the `Message Data` InputStream to the selected message handler to handle the data.
 <br><br>
-After these checks, the `Message Data` InputStream is forwarded to the selected message handler to handle the data.
