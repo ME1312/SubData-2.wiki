@@ -12,13 +12,13 @@ This is the automatic default state that a connection is in after it is accepted
 
 **Overview of packets sent during this state:**
 ```
-[Server -> Client]: InitPacketDeclaration()
-[Server <- Client]: InitPacketDeclaration()
+[Server -> Client]: InitPacketDeclaration(int version)
+[Server <- Client]: InitPacketDeclaration(int version)
 ```
 <br>
 
 ### InitPacketDeclaration
-This packet signals that the connection is a SubData connection. Cleverly, the version of this packet also serves as the version of the protocol as a whole.
+This packet signals that the connection is a SubData connection. The version of this packet also serves as the version of the protocol as a whole.
 <br><br>
 
 ## INITIALIZATION
