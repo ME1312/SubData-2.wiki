@@ -12,8 +12,8 @@ This is the automatic default state that a connection is in after it is accepted
 
 **Overview of packets sent during this state:**
 ```
-[Server -> Client]: InitPacketDeclaration(int version)
-[Server <- Client]: InitPacketDeclaration(int version)
+[Server -> Client]: InitPacketDeclaration(Integer version)
+[Server <- Client]: InitPacketDeclaration(Integer version)
 ```
 <br>
 
