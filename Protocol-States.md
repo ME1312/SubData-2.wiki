@@ -1,4 +1,4 @@
-This page explains the various states a SubData Data Connection will go through during it's life. This may be useful to those who need to emulate such a connection in a different programming language.
+This page explains the various states a SubData Data Connection will go through during its life. This may be useful to those who need to emulate such a connection in a different programming language.
 
 ## PRE_INITIALIZATION
 This is the automatic default state that a connection is in after it is accepted. The goal of this state is to make sure that both ends are actually SubData and not some other protocol. To accomplish this, we will only accept a packet with ID `0x0000` and receiver class `InitPacketDeclaration`.
@@ -54,7 +54,7 @@ This packet may be sent multiple times if the current cipher implements `CipherF
 <br><br>
 
 ### InitPacketPostDeclaration
-The goal of this packet is to verify that the app-defined protocol matches the one on the other end. Additionally, the client is made aware of it's server-assigned UUID with this packet.
+The goal of this packet is to verify that the app-defined protocol matches the one on the other end. Additionally, the client is made aware of its server-assigned UUID with this packet.
 <br><br>
 
 ### InitPacketLogin
