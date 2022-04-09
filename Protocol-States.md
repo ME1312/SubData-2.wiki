@@ -58,7 +58,7 @@ The goal of this packet is to verify that the app-defined protocol matches the o
 <br><br>
 
 ### InitPacketLogin
-The goal of this packet is to perform authentication on a user and determine if they're allowed to use this network. Use cases for this packet would be if, for example, you are using a keyless cipher (like Diffie-Hellman or Null Encryption) and would still like to set a password or if you want to create a system where only certain users have access to certain things.
+The goal of this packet is to perform authentication on a user and determine if they're allowed to use this service. Use cases for this packet would be if, for example, you are using a keyless cipher (like Diffie-Hellman or Null Encryption) and would still like to set a password or if you want to create a system where only certain users have access to certain things.
 <br><br>
 As for how we keep people from bypassing this packet, well, we don't really. However, they won't be able to escape the `INITIALIZATION` state until they login unless logging in is not `required`.
 <br><br>
