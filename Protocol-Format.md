@@ -18,6 +18,8 @@ There are currently several valid control characters:<br>
 **`0x12 0x??` Read KB**: Does not parse the following `4𝓍` kilobytes for control characters<br>
 **`0x13 0x??` Read MB**: Does not parse the following `4𝓍` megabytes for control characters<br>
 **`0x14 0x??` Read GB**: Does not parse the following `4𝓍` gigabytes for control characters<br>
+**`0x15 0x??` Read TB**: Does not parse the following `4𝓍` terabytes for control characters<br>
+**`0x16 0x??` Read PB**: Does not parse the following `4𝓍` petabytes for control characters<br>
 **`0x17` End of Packet**: Signals the end of a packet<br>
 **`0x18` Read Reset**: Invalidates any data before this (if possible) and resets<br>
 <br>
