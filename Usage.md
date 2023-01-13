@@ -53,12 +53,10 @@ In this exercise we will be sending a message containing a string from the clien
 First, you have to define the message:
 ```java
 import net.ME1312.Galaxi.Library.Map.ObjectMap;
-import net.ME1312.Galaxi.Library.Version.Version;
 import net.ME1312.SubData.Client.Protocol.MessageObjectOut;
 import net.ME1312.SubData.Client.DataSender;
 
 public class ExampleMessageOut implements MessageObjectOut<String> {
-    private static final Version version = new Version("1.0");
     private final ObjectMap<String> data = new ObjectMap<>();
 
     public ExampleMessageOut(String message) {
@@ -81,7 +79,6 @@ import net.ME1312.SubData.Server.Protocol.MessageObjectIn;
 import net.ME1312.SubData.Server.DataClient;
 
 public class ExampleMessageIn implements MessageObjectIn<String> {
-    private static final Version version = new Version("1.0");
 
     @Override
     public void receive(DataClient client, ObjectMap<String> data) {
